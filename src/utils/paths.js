@@ -27,6 +27,7 @@ export function asset(path) {
   if (!path) return '';
   if (/^(https?:|data:|blob:)/i.test(path)) return path;
   const clean = path.replace(/^\/+/, '');
+  if (!APP_BASE_PATH) return `/${clean}`;
   return new URL(clean, APP_BASE_URL).href;
 }
 

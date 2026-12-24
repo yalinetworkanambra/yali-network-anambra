@@ -280,6 +280,7 @@ function bindHeroVideoToggle() {
   if (!video || !toggle) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused = false;
 
   const syncButton = () => {
     const paused = video.paused;
@@ -292,10 +293,9 @@ function bindHeroVideoToggle() {
   video.addEventListener('playing', syncButton);
   video.addEventListener('pause', syncButton);
 
-  if (prefersReduced) {
-    video.pause();
-    syncButton();
-  } else {
+  const tryPlay = () => {
+    if (userPaused || prefersReduced) return;
+    video.defaultMuted = true;
     video.muted = true;
     const p = video.play();
     if (p && typeof p.then === 'function') {
@@ -303,12 +303,29 @@ function bindHeroVideoToggle() {
     } else {
       syncButton();
     }
+  };
+
+  if (prefersReduced) {
+    video.pause();
+    syncButton();
+  } else {
+    tryPlay();
+    // Unlock playback on first tap if mobile low-power mode deferred autoplay
+    const unlock = () => {
+      if (video.paused && !userPaused) tryPlay();
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('pointerdown', unlock);
+    };
+    window.addEventListener('touchstart', unlock, { passive: true, once: true });
+    window.addEventListener('pointerdown', unlock, { passive: true, once: true });
   }
 
   toggle.addEventListener('click', () => {
     if (video.paused) {
-      video.play().catch(() => {});
+      userPaused = false;
+      tryPlay();
     } else {
+      userPaused = true;
       video.pause();
     }
   });

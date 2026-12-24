@@ -22,7 +22,6 @@ export function renderHomePage() {
       <video
         id="hero-video"
         class="hero__video"
-        src="${heroVideoSrc}"
         autoplay
         muted
         loop

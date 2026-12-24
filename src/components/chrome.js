@@ -161,7 +161,22 @@ export function renderProjectCard(project, delayMs = 0, animateReveal = true) {
   const coverSrc = asset(project.cover);
   let mediaHtml = '';
 
-  if (project.coverMode === 'framed') {
+  if (project.coverMode === 'video-dispatch') {
+    mediaHtml = `
+      <div class="project-card__media project-card__media--video">
+        <span class="${badgeClass}">${project.number} · ${project.quarter}</span>
+        <div class="video-dispatch-card__inner">
+          <div class="video-dispatch-card__top">
+            <span class="video-dispatch-card__pill">${ICONS.play} Video Dispatch${
+              project.videoDuration ? ` · ${escapeHtml(project.videoDuration)}` : ''
+            }</span>
+          </div>
+          <div class="video-dispatch-card__stat">${escapeHtml(project.coverMeta || '')}</div>
+          <div class="video-dispatch-card__sub">${escapeHtml(project.meta?.location || project.periodLabel)}</div>
+        </div>
+      </div>
+    `;
+  } else if (project.coverMode === 'framed') {
     mediaHtml = `
       <div class="project-card__media project-card__media--framed">
         <span class="${badgeClass}">${project.number} · ${project.quarter}</span>

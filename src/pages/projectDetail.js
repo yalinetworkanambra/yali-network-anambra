@@ -23,7 +23,39 @@ export function renderProjectDetailPage(project) {
   ].filter((r) => r.value);
 
   let heroMediaHtml = '';
-  if (project.campaignSlides?.length) {
+  if (project.coverMode === 'video-dispatch') {
+    heroMediaHtml = `
+      <div class="detail-hero-media detail-hero-media--video">
+        <div class="video-dispatch-stage">
+          <span class="video-dispatch-card__pill">${ICONS.play} Official Video Report${
+            project.videoDuration ? ` · ${escapeHtml(project.videoDuration)}` : ''
+          }</span>
+          <h2 class="display-sm" style="color:var(--paper); margin:0">${escapeHtml(project.subtitle)}</h2>
+          <p style="margin:0; color:var(--fg-on-dark-muted); max-width:56ch">
+            This outreach was documented via video dispatch on YALI Network Anambra’s official Facebook page (${escapeHtml(
+              project.coverMeta || project.periodLabel
+            )}).
+          </p>
+          ${
+            project.meta?.sourceUrl
+              ? `
+                <div style="margin-top:0.35rem">
+                  <a
+                    href="${project.meta.sourceUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--yali"
+                  >
+                    ${ICONS.play} ${escapeHtml(project.meta.sourceLabel || 'Watch Video on Facebook')} ${ICONS.arrowDiag}
+                  </a>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      </div>
+    `;
+  } else if (project.campaignSlides?.length) {
     heroMediaHtml = `
       <div class="detail-hero-media detail-hero-media--campaign">
         <div class="campaign-stage">
