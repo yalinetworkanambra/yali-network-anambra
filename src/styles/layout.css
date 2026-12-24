@@ -2290,4 +2290,201 @@
   color: var(--fg-on-dark-muted);
 }
 
+/* ---------- Hero Paired Controls Dock (Sound On/Off + Pause/Play) ---------- */
+.hero__controls {
+  position: absolute;
+  top: calc(var(--header-h) + 1rem);
+  right: var(--gutter);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 17, 23, 0.62);
+  border: 1px solid var(--ink-line-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.hero__ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-pill);
+  color: var(--fg-on-dark-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.hero__ctrl-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.hero__ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--paper);
+}
+
+.hero__ctrl-btn--sound.is-active {
+  background: var(--yali);
+  color: var(--ink);
+}
+
+.hero__ctrl-btn--sound.is-active:hover {
+  background: var(--yali-hover);
+  color: var(--ink);
+}
+
+.hero__ctrl-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--ink-line-strong);
+  margin-inline: 0.15rem;
+}
+
+/* ---------- Featured Single Documentary Showcase (AI for Advocacy) ---------- */
+.detail-hero-media--feature-video {
+  background: linear-gradient(145deg, var(--ink) 0%, #0d2134 100%);
+  padding: clamp(1.35rem, 3.2vw, 2.35rem);
+  border-top: 2px solid var(--yali);
+  color: var(--paper);
+}
+
+.video-feature-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .video-feature-stage {
+    grid-template-columns: minmax(250px, 310px) 1fr;
+  }
+}
+
+.video-feature-stage__player {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-height: 520px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid var(--ink-line-strong);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.58);
+}
+
+.video-feature-stage__player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-feature-stage__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  align-items: flex-start;
+}
+
+.video-feature-stage__quote {
+  margin: 0.25rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--yali);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--paper);
+}
+
+.video-feature-stage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+/* ---------- Refined Editorial Polish & Visual Depth (Cohesive, Uncluttered) ---------- */
+.editorial-media-card {
+  box-shadow: var(--shadow-card);
+  transition: transform 0.55s var(--ease-out-expo), box-shadow 0.55s var(--ease-out-expo);
+}
+
+.editorial-media-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.editorial-media-card img {
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.editorial-media-card:hover img {
+  transform: scale(1.03);
+}
+
+.surface-ink.grain-veil .stats-grid {
+  background: radial-gradient(70% 120% at 50% 0%, rgba(46, 163, 220, 0.08), transparent 70%);
+}
+
+.stat-cell {
+  transition: background-color var(--dur-med) ease;
+}
+
+.stat-cell:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.project-card {
+  box-shadow: var(--shadow-card);
+}
+
+.moment-tile::before {
+  content: 'View ↗';
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 17, 23, 0.78);
+  border: 1px solid var(--ink-line-strong);
+  color: var(--paper);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo);
+  backdrop-filter: blur(8px);
+}
+
+.moment-tile:hover::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.partner-cell {
+  position: relative;
+}
+
+.partner-cell:hover .partner-cell__name {
+  color: var(--yali-deep);
+}
+
+
 

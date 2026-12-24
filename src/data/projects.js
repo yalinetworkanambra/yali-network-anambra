@@ -80,35 +80,51 @@ export const PROJECTS = [
     title: 'AI for Advocacy',
     subtitle: 'Empowering Persons with Disabilities with AI Creative & Video Skills',
     summary:
-      'A practical on-the-ground workshop in Odoakpu, Onitsha equipping persons with disabilities with AI-powered creative skills and AI video storytelling tools to advocate for inclusion on a global stage.',
-    cover: '/media/facebook/ai-for-advocacy.jpg',
-    coverMode: 'framed',
+      'A practical on-the-ground workshop in Odoakpu, Onitsha equipping persons with disabilities with AI-powered creative skills and AI video storytelling tools—co-created alongside sign-language interpretation so participants tell their own stories.',
+    cover: '/media/videos/ai-for-advocacy-card-poster.jpg',
+    coverVideo: '/media/videos/ai-for-advocacy-preview.mp4',
+    coverMode: 'video-dispatch',
     coverKicker: 'Onitsha · 6 December 2026',
-    coverMeta: 'With TIDAE & Nzuko Students',
-    coverAlt: 'AI for Advocacy workshop official flyer',
+    coverMeta: 'With TIDAE, Activista Anambra & Nzuko Students',
+    videoDuration: '7:00 Film',
+    coverAlt: 'Precious Ogbuka, Victor Onyekwelu, and sign-language interpreter during the AI for Advocacy workshop in Onitsha',
     featured: true,
     isNew: true,
+    videos: [
+      {
+        title: 'AI for Advocacy — Outreach Documentary',
+        duration: '7:00',
+        src: '/media/videos/ai-for-advocacy-full.mp4',
+        poster: '/media/videos/ai-for-advocacy-poster.jpg',
+        caption:
+          'Recorded live in Odoakpu, Onitsha: featuring Precious Ogbuka, Victor Onyekwelu, live sign-language interpretation, inclusive digital storytelling workflows, and distribution of learning materials with TIDAE, ActionAid Activista Anambra, and Nzuko Students.',
+      },
+    ],
     body: [
-      'On Sunday, 6 December 2026, YALI Network Anambra joined forces with TIDAE and Nzuko Students at Block C, Community Primary School, Odoakpu, Onitsha for “AI for Advocacy”.',
-      'Designed specifically to widen digital inclusion, the initiative focused on empowering persons with disabilities with AI-powered creative skills—including AI video creation—so participants can tell their own stories, amplify their voices, and advocate for inclusion on a global stage.',
-      'Facilitators walked participants through accessible, practical workflows that turn everyday smartphones and generative AI tools into instruments of visibility, self-representation and community advocacy.',
+      'On Sunday, 6 December 2026, YALI Network Anambra joined forces with TIDAE, ActionAid Activista Anambra, and Nzuko Students at Block C, Community Primary School, Odoakpu, Onitsha for “AI for Advocacy”.',
+      'Built on the conviction that creating solutions for persons with disabilities is not the same as creating solutions with them, the workshop featured live sign-language interpretation and equipped persons with disabilities with AI-powered creative skills—including AI video creation—so participants can tell their own stories, amplify their voices, and advocate for inclusion on a global stage.',
+      'Facilitators walked participants through accessible, practical smartphone workflows that turn generative AI into an instrument of visibility, self-representation, and community advocacy, closing with the distribution of learning and support materials to attendees.',
     ],
     sections: [
       {
         title: 'Core focus areas',
         items: [
-          'Accessible introduction to generative AI tools for storytelling and civic advocacy',
-          'Practical AI video creation workflows for amplifying lived experiences',
+          'Accessible, sign-language-interpreted introduction to generative AI tools for storytelling and civic advocacy',
+          'Practical AI video creation workflows empowering persons with disabilities to tell their own stories',
           'Building confidence to publish inclusive narratives on global digital platforms',
-          'Grassroots collaboration connecting youth leaders, student networks and disability advocates',
+          'Grassroots coalition uniting TIDAE, YALI Network Anambra, Activista Anambra, and Nzuko Students, plus material support for participants',
         ],
       },
     ],
+    quote: {
+      text: 'Creating solutions for persons with disabilities is not the same as creating solutions with them. They need to tell their stories.',
+      author: 'AI for Advocacy Documentary · Onitsha, December 2026',
+    },
     meta: {
       date: 'Sunday, 6 December 2026',
       location: 'Block C, Community Primary School, Odoakpu, Onitsha',
-      format: 'Community inclusion workshop',
-      partners: ['TIDAE', 'Nzuko Students'],
+      format: 'Inclusive community workshop (7:00 documentary film)',
+      partners: ['TIDAE', 'Activista Anambra', 'Nzuko Students'],
     },
     themes: ['Digital Skills', 'Technology', 'Community Outreach'],
     people: [
@@ -118,14 +134,16 @@ export const PROJECTS = [
     ],
     gallery: [
       {
-        src: '/media/facebook/ai-for-advocacy.jpg',
-        caption: 'AI for Advocacy — Odoakpu, Onitsha official campaign flyer',
+        src: '/media/videos/ai-for-advocacy-poster.jpg',
+        caption: 'Creating solutions WITH persons with disabilities — TIDAE, YALI Network Anambra, Activista Anambra & Nzuko Students',
       },
-    ],
-    campaignSlides: [
+      {
+        src: '/media/videos/ai-for-advocacy-card-poster.jpg',
+        caption: 'Workshop leadership and inclusive facilitation inside the Odoakpu community hall',
+      },
       {
         src: '/media/facebook/ai-for-advocacy.jpg',
-        caption: 'AI for Advocacy official announcement flyer',
+        caption: 'AI for Advocacy — Odoakpu, Onitsha official campaign flyer',
       },
     ],
   },

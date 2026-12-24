@@ -36,10 +36,29 @@ export function renderHomePage() {
       <div class="hero__scrim-linear" aria-hidden="true"></div>
       <div class="hero__scrim-radial" aria-hidden="true"></div>
 
-      <button type="button" id="hero-video-toggle" class="hero__video-toggle" aria-label="Pause background video">
-        <span class="hero__video-icon">${ICONS.pause}</span>
-        <span class="hero__video-label">Pause video</span>
-      </button>
+      <div class="hero__controls" role="group" aria-label="Hero video controls">
+        <button
+          type="button"
+          id="hero-sound-toggle"
+          class="hero__ctrl-btn hero__ctrl-btn--sound"
+          aria-label="Turn hero video sound on"
+          aria-pressed="false"
+        >
+          <span class="hero__sound-icon">${ICONS.volumeOff}</span>
+          <span class="hero__sound-label">Sound off</span>
+        </button>
+        <span class="hero__ctrl-sep" aria-hidden="true"></span>
+        <button
+          type="button"
+          id="hero-video-toggle"
+          class="hero__ctrl-btn"
+          aria-label="Pause background video"
+          aria-pressed="false"
+        >
+          <span class="hero__video-icon">${ICONS.pause}</span>
+          <span class="hero__video-label">Pause</span>
+        </button>
+      </div>
 
       <div class="container hero__content">
         <div class="hero__headline-wrap">

@@ -278,57 +278,104 @@ function bindCountUps() {
 function bindHeroVideoToggle() {
   const video = document.getElementById('hero-video');
   const toggle = document.getElementById('hero-video-toggle');
+  const soundToggle = document.getElementById('hero-sound-toggle');
   if (!video || !toggle) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let userPaused = false;
 
-  const syncButton = () => {
+  const syncPlayButton = () => {
     const paused = video.paused;
     toggle.querySelector('.hero__video-icon').innerHTML = paused ? ICONS.play : ICONS.pause;
-    toggle.querySelector('.hero__video-label').textContent = paused ? 'Play video' : 'Pause video';
+    toggle.querySelector('.hero__video-label').textContent = paused ? 'Play' : 'Pause';
     toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+    toggle.setAttribute('aria-pressed', String(paused));
   };
 
-  video.addEventListener('play', syncButton);
-  video.addEventListener('playing', syncButton);
-  video.addEventListener('pause', syncButton);
+  const syncSoundButton = () => {
+    if (!soundToggle) return;
+    const isMuted = video.muted;
+    soundToggle.querySelector('.hero__sound-icon').innerHTML = isMuted ? ICONS.volumeOff : ICONS.volumeOn;
+    soundToggle.querySelector('.hero__sound-label').textContent = isMuted ? 'Sound off' : 'Sound on';
+    soundToggle.setAttribute('aria-label', isMuted ? 'Turn hero video sound on' : 'Mute hero video sound');
+    soundToggle.setAttribute('aria-pressed', String(!isMuted));
+    soundToggle.classList.toggle('is-active', !isMuted);
+  };
 
-  const tryPlay = () => {
+  video.addEventListener('play', syncPlayButton);
+  video.addEventListener('playing', syncPlayButton);
+  video.addEventListener('pause', syncPlayButton);
+  video.addEventListener('volumechange', syncSoundButton);
+
+  const playMuted = () => {
     if (userPaused || prefersReduced) return;
     video.defaultMuted = true;
     video.muted = true;
     const p = video.play();
     if (p && typeof p.then === 'function') {
-      p.then(syncButton).catch(syncButton);
+      p.then(() => {
+        syncPlayButton();
+        syncSoundButton();
+      }).catch(() => {
+        syncPlayButton();
+        syncSoundButton();
+      });
     } else {
-      syncButton();
+      syncPlayButton();
+      syncSoundButton();
+    }
+  };
+
+  const tryAutoplayUnmutedFirst = () => {
+    if (userPaused || prefersReduced) return;
+    // Try unmuted playback first; if browser policy blocks unmuted autoplay, immediately fall back to muted playback
+    video.muted = false;
+    video.volume = 0.85;
+    const p = video.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        syncPlayButton();
+        syncSoundButton();
+      }).catch(() => {
+        playMuted();
+      });
+    } else {
+      syncPlayButton();
+      syncSoundButton();
     }
   };
 
   if (prefersReduced) {
     video.pause();
-    syncButton();
+    video.muted = true;
+    syncPlayButton();
+    syncSoundButton();
   } else {
-    tryPlay();
-    // Unlock playback on first tap if mobile low-power mode deferred autoplay
-    const unlock = () => {
-      if (video.paused && !userPaused) tryPlay();
-      window.removeEventListener('touchstart', unlock);
-      window.removeEventListener('pointerdown', unlock);
-    };
-    window.addEventListener('touchstart', unlock, { passive: true, once: true });
-    window.addEventListener('pointerdown', unlock, { passive: true, once: true });
+    tryAutoplayUnmutedFirst();
   }
+
+  soundToggle?.addEventListener('click', () => {
+    if (video.muted) {
+      video.muted = false;
+      video.volume = 0.85;
+      if (video.paused && !userPaused) {
+        video.play().catch(() => {});
+      }
+    } else {
+      video.muted = true;
+    }
+    syncSoundButton();
+  });
 
   toggle.addEventListener('click', () => {
     if (video.paused) {
       userPaused = false;
-      tryPlay();
+      video.play().catch(() => playMuted());
     } else {
       userPaused = true;
       video.pause();
     }
+    syncPlayButton();
   });
 }
 
@@ -388,6 +435,8 @@ function bindProjectFilters() {
       container.innerHTML = renderProjectsGrid(filtered);
       bindNavigation();
       bindReveals();
+      bindOutreachVideos();
+      bindImageResilience();
       document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
     }
     if (countLabel) {

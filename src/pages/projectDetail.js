@@ -23,7 +23,47 @@ export function renderProjectDetailPage(project) {
   ].filter((r) => r.value);
 
   let heroMediaHtml = '';
-  if (project.videos?.length) {
+  if (project.videos?.length === 1) {
+    const v = project.videos[0];
+    heroMediaHtml = `
+      <div class="detail-hero-media detail-hero-media--feature-video">
+        <div class="video-feature-stage">
+          <div class="video-feature-stage__player">
+            <video
+              class="outreach-video-player"
+              controls
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              poster="${asset(v.poster)}"
+            >
+              <source src="${asset(v.src)}" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-feature-stage__info">
+            <span class="video-dispatch-card__pill">${ICONS.play} Featured Documentary · ${escapeHtml(v.duration)}</span>
+            <h2 class="display-sm" style="color:var(--paper); margin:0">${escapeHtml(v.title)}</h2>
+            <p style="margin:0; font-size:0.95rem; line-height:1.65; color:var(--fg-on-dark-muted)">
+              ${escapeHtml(v.caption)}
+            </p>
+            ${
+              project.quote
+                ? `
+                  <blockquote class="video-feature-stage__quote">
+                    “${escapeHtml(project.quote.text)}”
+                  </blockquote>
+                `
+                : ''
+            }
+            <div class="video-feature-stage__chips">
+              <span class="tag-pill tag-pill--dark">HD Audio & Video</span>
+              <span class="tag-pill tag-pill--dark">Sign-Language Interpreted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (project.videos?.length > 1) {
     heroMediaHtml = `
       <div class="detail-hero-media detail-hero-media--videos">
         <div class="video-theater__header">
@@ -217,7 +257,7 @@ export function renderProjectDetailPage(project) {
             }
 
             ${
-              project.quote
+              project.quote && project.videos?.length !== 1
                 ? `
                   <figure class="editorial-quote">
                     <blockquote>“${escapeHtml(project.quote.text)}”</blockquote>
