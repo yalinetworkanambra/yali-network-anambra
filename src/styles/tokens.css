@@ -1,0 +1,96 @@
+/* ==========================================================================
+   YALI Network Anambra — Design System Tokens
+   Editorial palette faithful to the YALI Anambra visual identity,
+   with hex fallbacks + OKLCH precision.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Core Brand & Surface Colors (Hex fallback, OKLCH upgrade) */
+  --ink: #0d1117;
+  --ink-soft: #191f27;
+  --ink-elevated: #141a22;
+  --ink-line: rgba(255, 255, 255, 0.12);
+  --ink-line-strong: rgba(255, 255, 255, 0.22);
+
+  --paper: #faf9f6;
+  --paper-dim: #edebe6;
+  --paper-tint: #f4f2ed;
+  --card: #ffffff;
+
+  --navy: #0b3354;
+  --navy-deep: #07243d;
+  --navy-line: rgba(255, 255, 255, 0.14);
+
+  --yali: #2ea3dc;
+  --yali-hover: #44b1e6;
+  --yali-deep: #1274a6;
+  --yali-glow: #9fd5ec;
+  --yali-tint: rgba(46, 163, 220, 0.11);
+
+  --signal: #c83228;
+  --warm-gold: #c9973e;
+
+  /* Text Tokens */
+  --fg: #0d1117;
+  --fg-muted: #5a6068;
+  --fg-subtle: #747b84;
+  --fg-on-dark: #faf9f6;
+  --fg-on-dark-muted: rgba(250, 249, 246, 0.74);
+  --fg-on-dark-subtle: rgba(250, 249, 246, 0.54);
+
+  /* Borders & Hairlines */
+  --border: rgba(13, 17, 23, 0.12);
+  --border-strong: rgba(13, 17, 23, 0.22);
+  --input-border: rgba(13, 17, 23, 0.18);
+
+  /* Radii */
+  --radius-xs: 2px;
+  --radius: 4px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container: 1500px;
+  --gutter: clamp(1.25rem, 3vw, 2.25rem);
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 720ms;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(13, 17, 23, 0.04), 0 8px 28px -16px rgba(13, 17, 23, 0.14);
+  --shadow-lift: 0 14px 36px -18px rgba(13, 17, 23, 0.24);
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.55);
+}
+
+@supports (color: oklch(50% 0.1 240)) {
+  :root {
+    --ink: oklch(17% 0.014 250);
+    --ink-soft: oklch(23% 0.018 250);
+    --ink-elevated: oklch(20% 0.016 250);
+    --ink-line: oklch(100% 0 0 / 0.12);
+    --ink-line-strong: oklch(100% 0 0 / 0.24);
+    --paper: oklch(98.5% 0.003 95);
+    --paper-dim: oklch(94.5% 0.005 95);
+    --paper-tint: oklch(96.5% 0.004 95);
+    --navy: oklch(32% 0.072 245);
+    --navy-deep: oklch(24% 0.064 245);
+    --yali: oklch(72% 0.128 232);
+    --yali-deep: oklch(55% 0.116 235);
+    --yali-glow: oklch(85% 0.077 220);
+    --signal: oklch(53% 0.196 26);
+    --fg: oklch(17% 0.014 250);
+    --fg-muted: oklch(48% 0.012 250);
+    --border: oklch(17% 0.014 250 / 0.12);
+    --border-strong: oklch(17% 0.014 250 / 0.22);
+    --input-border: oklch(17% 0.014 250 / 0.16);
+  }
+}
