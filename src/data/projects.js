@@ -206,14 +206,45 @@ export const PROJECTS = [
     subtitle: 'End Child Marriage and Invest in Girls’ Rights',
     summary:
       'Over 130 female secondary school students at Learning Field International School, Onitsha joined an interactive two-hour dialogue on girls’ rights, education, and ending child marriage—with 50+ student questions answered live.',
-    cover: '',
+    cover: '/media/videos/girl-child-outreach-1-poster.jpg',
+    coverVideo: '/media/videos/girl-child-outreach-1.mp4',
     coverMode: 'video-dispatch',
-    coverKicker: 'Video Dispatch · 29 October 2026',
+    coverKicker: '3 Outreach Videos · 29 October 2026',
     coverMeta: '130+ Female Students · 50+ Questions Answered',
-    videoDuration: '1:25',
-    coverAlt: 'Video dispatch for International Day of the Girl Child Outreach 2026',
+    videoDuration: '3 Videos',
+    coverAlt: 'Victor Onyekwelu speaking with female students during the International Day of the Girl Child Outreach 2026',
     featured: true,
     isNew: true,
+    videos: [
+      {
+        title: 'Teaching Session: Investing in Girls’ Rights',
+        duration: '1:25',
+        src: '/media/videos/girl-child-outreach-1.mp4',
+        poster: '/media/videos/girl-child-outreach-1-poster.jpg',
+        caption:
+          'State Coordinator Victor Onyekwelu engaging 130+ female students on equal opportunities, girls’ rights, and ending child marriage.',
+        fbUrl:
+          'https://www.facebook.com/61578465920468/videos/international-day-of-the-girl-child-outreach-2026-date-thursday-29-october-2026-/1822514472128558/',
+      },
+      {
+        title: 'Student Q&A Spotlight',
+        duration: '0:55',
+        src: '/media/videos/girl-child-outreach-2.mp4',
+        poster: '/media/videos/girl-child-outreach-2-poster.jpg',
+        caption:
+          'A student takes the microphone to share her thoughts and ask questions during the interactive session.',
+        fbUrl: 'https://www.facebook.com/61578465920468/videos/3438054689731406/',
+      },
+      {
+        title: 'Classroom Voices & Dialogue',
+        duration: '1:01',
+        src: '/media/videos/girl-child-outreach-3.mp4',
+        poster: '/media/videos/girl-child-outreach-3-poster.jpg',
+        caption:
+          'Female students across the hall confronting harmful gender stereotypes and discussing their futures.',
+        fbUrl: 'https://www.facebook.com/61578465920468/videos/29888249830779342/',
+      },
+    ],
     body: [
       'On Thursday, 29 October 2026, YALI Network Anambra, in collaboration with Activista Anambra and Feminista Hub, organised an outreach at Learning Field International School, Secondary School Campus, Housing Estate, Onitsha to commemorate the International Day of the Girl Child, under the theme: “End Child Marriage and Invest in Girls’ Rights.”',
       'The outreach focused on educating and empowering young girls to recognise their potential, understand issues affecting them and make informed decisions about their futures. Discussions covered early and child marriage, gender inequality, education, personal development, harmful societal practices and the importance of taking ownership of their futures.',
@@ -228,19 +259,19 @@ export const PROJECTS = [
           'Reached over 130 female secondary school students in person at Learning Field International School, Housing Estate, Onitsha',
           'Over 50 student questions answered live during an open, interactive 2+ hour teaching and dialogue session',
           'Addressed the dangers and consequences of early/child marriage and harmful practices on girls’ education, health, and future opportunities',
-          'Documented as an official outreach video report on the YALI Network Anambra Facebook page',
+          'Documented across three live outreach videos on the YALI Network Anambra Facebook page',
         ],
       },
     ],
     meta: {
       date: 'Thursday, 29 October 2026',
       location: 'Learning Field International School, Secondary School Campus, Housing Estate, Onitsha',
-      format: 'School outreach & interactive dialogue (2+ hours · Video report)',
+      format: 'School outreach & interactive dialogue (2+ hours · 3 Videos)',
       beneficiaries: 'Over 130 female secondary school students',
       partners: ['Activista Anambra', 'Feminista Hub Nigeria'],
       sourceUrl:
         'https://www.facebook.com/61578465920468/videos/international-day-of-the-girl-child-outreach-2026-date-thursday-29-october-2026-/1822514472128558/',
-      sourceLabel: 'Watch Outreach Video on Facebook',
+      sourceLabel: 'View Original Post on Facebook',
     },
     themes: ['Gender Equity', 'Education', 'Youth Development'],
     people: [

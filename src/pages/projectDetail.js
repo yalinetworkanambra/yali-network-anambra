@@ -23,7 +23,50 @@ export function renderProjectDetailPage(project) {
   ].filter((r) => r.value);
 
   let heroMediaHtml = '';
-  if (project.coverMode === 'video-dispatch') {
+  if (project.videos?.length) {
+    heroMediaHtml = `
+      <div class="detail-hero-media detail-hero-media--videos">
+        <div class="video-theater__header">
+          <div>
+            <p class="eyebrow" style="margin:0 0 0.35rem; color:var(--yali)">Outreach Video Reels · ${project.videos.length} Clips</p>
+            <p style="margin:0; font-size:0.92rem; color:var(--fg-on-dark-muted)">
+              Recorded live at Learning Field International School, Housing Estate, Onitsha. Press play on any clip below.
+            </p>
+          </div>
+        </div>
+        <div class="video-reel-grid">
+          ${project.videos
+            .map(
+              (v, idx) => `
+                <figure class="video-reel-card">
+                  <div class="video-reel-card__player">
+                    <video
+                      class="outreach-video-player"
+                      controls
+                      playsinline
+                      webkit-playsinline
+                      preload="metadata"
+                      poster="${asset(v.poster)}"
+                    >
+                      <source src="${asset(v.src)}" type="video/mp4" />
+                    </video>
+                  </div>
+                  <figcaption class="video-reel-card__meta">
+                    <div class="video-reel-card__head">
+                      <span class="video-reel-card__num">0${idx + 1}</span>
+                      <span class="video-reel-card__dur">${escapeHtml(v.duration)}</span>
+                    </div>
+                    <h3 class="video-reel-card__title">${escapeHtml(v.title)}</h3>
+                    <p class="video-reel-card__caption">${escapeHtml(v.caption)}</p>
+                  </figcaption>
+                </figure>
+              `
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+  } else if (project.coverMode === 'video-dispatch') {
     heroMediaHtml = `
       <div class="detail-hero-media detail-hero-media--video">
         <div class="video-dispatch-stage">

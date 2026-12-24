@@ -161,7 +161,30 @@ export function renderProjectCard(project, delayMs = 0, animateReveal = true) {
   const coverSrc = asset(project.cover);
   let mediaHtml = '';
 
-  if (project.coverMode === 'video-dispatch') {
+  if (project.coverMode === 'video-dispatch' && project.coverVideo) {
+    const videoSrc = asset(project.coverVideo);
+    const countLabel = project.videos?.length ? `${project.videos.length} Videos` : 'Video';
+    mediaHtml = `
+      <div class="project-card__media project-card__media--video-preview">
+        <span class="${badgeClass}">${project.number} · ${project.quarter}</span>
+        <video
+          class="project-card__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+          poster="${coverSrc}"
+          aria-label="${escapeHtml(project.coverAlt || project.title)}"
+        >
+          <source src="${videoSrc}" type="video/mp4" />
+        </video>
+        <div class="project-card__video-scrim" aria-hidden="true"></div>
+        <span class="project-card__video-tag">${ICONS.play} ${escapeHtml(countLabel)}</span>
+      </div>
+    `;
+  } else if (project.coverMode === 'video-dispatch') {
     mediaHtml = `
       <div class="project-card__media project-card__media--video">
         <span class="${badgeClass}">${project.number} · ${project.quarter}</span>

@@ -110,6 +110,7 @@ function renderApp(pathname = window.location.pathname, scrollTop = true) {
   bindReveals();
   bindCountUps();
   bindHeroVideoToggle();
+  bindOutreachVideos();
   bindLightbox();
   bindImageResilience();
 
@@ -328,6 +329,28 @@ function bindHeroVideoToggle() {
       userPaused = true;
       video.pause();
     }
+  });
+}
+
+function bindOutreachVideos() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.project-card__video').forEach((vid) => {
+    vid.defaultMuted = true;
+    vid.muted = true;
+    if (!prefersReduced) {
+      vid.play().catch(() => {});
+    }
+  });
+
+  const players = Array.from(document.querySelectorAll('.outreach-video-player'));
+  players.forEach((player) => {
+    player.addEventListener('play', () => {
+      players.forEach((other) => {
+        if (other !== player && !other.paused) {
+          other.pause();
+        }
+      });
+    });
   });
 }
 
