@@ -5,7 +5,11 @@ export const SITE = {
   tagline: 'Empowering Youth, Building Communities',
   eyebrow: 'Young African Leaders Initiative, Anambra Network',
   description:
-    'Young African Leaders Initiative Network, Anambra is a youth-led network turning leadership into practice in classrooms, community halls and neighbourhoods across Anambra State. 22 documented programmes across 2026 and one growing movement.',
+    "YALI Network Anambra is a community of young African leaders committed to honing their leadership skills, exchanging ideas, and driving positive change in their communities, in furtherance of the ideals of the Young African Leaders' Initiative (YALI) established by the Government of the United States of America (U.S.A).",
+  heroDescriptions: [
+    "YALI Network Anambra is a community of young African leaders committed to honing their leadership skills, exchanging ideas, and driving positive change in their communities, in furtherance of the ideals of the Young African Leaders' Initiative (YALI) established by the Government of the United States of America (U.S.A).",
+    'YALI Network Anambra brings its members together to interact regularly, share ideas and experiences across different fields, and support one another, both individually and in groups, in promoting credible leadership in the State and Nation at large.',
+  ],
   footerBio:
     'Young African Leaders Initiative Network, Anambra. A community of young leaders building capacity, driving civic engagement and delivering documented impact across Anambra State.',
   contact: {
@@ -38,7 +42,7 @@ export const IMPACT_STATS = [
     detail: 'Documented across Q1, Q2, Q3 and Q4 2026',
   },
   {
-    target: 600,
+    target: 850,
     suffix: '+',
     label: 'Direct beneficiaries',
     detail: 'Students, teachers, youth leaders and community members',

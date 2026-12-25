@@ -76,7 +76,9 @@ export function renderHomePage() {
         </div>
 
         <div class="hero__footer">
-          <p class="hero__sub">${SITE.description}</p>
+          <div class="hero__sub-group">
+            ${SITE.heroDescriptions.map((p) => `<p class="hero__sub">${escapeHtml(p)}</p>`).join('')}
+          </div>
 
           <div class="hero__scroll" aria-hidden="true">
             <span>Scroll</span>

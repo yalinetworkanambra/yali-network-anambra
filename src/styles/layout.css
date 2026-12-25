@@ -321,16 +321,22 @@
 
 @media (min-width: 900px) {
   .hero__footer {
-    grid-template-columns: minmax(0, 1.15fr) auto auto;
+    grid-template-columns: minmax(0, 1.35fr) auto auto;
     gap: 2rem;
   }
 }
 
+.hero__sub-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 64ch;
+}
+
 .hero__sub {
   margin: 0;
-  max-width: 48ch;
-  font-size: clamp(0.98rem, 1.25vw, 1.125rem);
-  line-height: 1.62;
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.58;
   color: var(--fg-on-dark-muted);
 }
 

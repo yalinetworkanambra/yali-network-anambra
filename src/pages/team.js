@@ -1,4 +1,4 @@
-import { TEAM_MEMBERS, COMMUNITY_CONTRIBUTORS } from '../data/team.js';
+import { TEAM_MEMBERS } from '../data/team.js';
 import { ICONS, escapeHtml } from '../components/chrome.js';
 import { asset } from '../utils/paths.js';
 
@@ -34,37 +34,10 @@ export function renderTeamPage() {
                 <div class="team-card__meta">
                   <h3 class="team-card__name">${escapeHtml(member.name)}</h3>
                   <div class="team-card__role">${escapeHtml(member.role)}</div>
-                  ${
-                    member.credential
-                      ? `<div class="team-card__extra">${escapeHtml(member.credential)}</div>`
-                      : ''
-                  }
                 </div>
               </article>
             `
           ).join('')}
-        </div>
-
-        <div style="margin-top:4.5rem">
-          <div class="section-header reveal">
-            <p class="eyebrow" style="margin:0">Community backbone</p>
-            <h2 class="display-md">Facilitators, volunteers & partners on the ground</h2>
-            <p class="lead" style="margin:0; max-width:60ch">
-              No programme happens through four officers alone. These are some of the members, pioneer leaders and
-              collaborators documented across our 2026 outreaches.
-            </p>
-          </div>
-
-          <div class="partners-grid partners-grid--4 reveal">
-            ${COMMUNITY_CONTRIBUTORS.map(
-              (c) => `
-                <div class="partner-cell">
-                  <span class="partner-cell__name">${escapeHtml(c.name)}</span>
-                  <span class="partner-cell__focus">${escapeHtml(c.role)}</span>
-                </div>
-              `
-            ).join('')}
-          </div>
         </div>
 
         <div class="join-banner reveal">
